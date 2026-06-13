@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang='zh-CN'>
+<head><meta charset='UTF-8'>
+<script src='https://cdn.tailwindcss.com'></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#3B82F6',danger:'#EF4444',success:'#10B981',warning:'#F59E0B',dark:'#1E293B',darker:'#0F172A'}}}}</script>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,sans-serif}.file-item{transition:all .2s}.file-item:hover{transform:translateX(4px)}</style>
+</head><body class='bg-darker text-white min-h-screen'>
+<div id='app'>
+<header class='bg-dark border-b border-gray-700 px-6 py-4'>
+<div class='max-w-7xl mx-auto flex items-center justify-between'>
+<div class='flex items-center gap-3'>
+<div class='w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-2xl'>&#128193;</div>
+<div><h1 class='text-xl font-bold'>C盘清理大师</h1><p class='text-xs text-gray-400'>深度扫描 智能清理 安全迁移</p></div>
+</div><button id='scanBtn' class='bg-primary hover:bg-blue-600 px-6 py-2 rounded-lg font-medium transition'>开始扫描</button></div></header>
+<main class='max-w-7xl mx-auto px-6 py-6'>
+<div id='diskOverview' class='grid grid-cols-1 md:grid-cols-3 gap-4 mb-8'></div>
+<div id='statsCards' class='grid grid-cols-2 md:grid-cols-4 gap-4 mb-8'></div>
+<div id='progressSection' class='hidden mb-8'><div class='bg-dark rounded-xl p-6'>
+<div class='flex items-center justify-between mb-2'><span class='text-sm'>扫描中...</span><span id='progressPercent' class='text-sm text-primary'>0%</span></div>
+<div class='w-full bg-gray-700 rounded-full h-2'><div id='progressBar' class='bg-primary h-2 rounded-full transition-all' style='width:0%'></div></div></div></div>
+<div id='resultsSection' class='hidden'>
+<div class='flex gap-2 mb-6'>
+<button class='tab-btn active bg-primary text-white px-4 py-2 rounded-lg' data-tab='cleanup'>可清理文件</button>
+<button class='tab-btn bg-dark text-gray-400 px-4 py-2 rounded-lg hover:bg-gray-700' data-tab='largefiles'>大文件</button>
+<button class='tab-btn bg-dark text-gray-400 px-4 py-2 rounded-lg hover:bg-gray-700' data-tab='migratable'>可迁移文件</button>
+</div><div id='tab-cleanup' class='space-y-4'></div>
+<div id='tab-largefiles' class='hidden space-y-3'></div>
+<div id='tab-migratable' class='hidden space-y-4'></div></div></main></div>
+<div id='toast' class='fixed bottom-6 right-6 bg-success text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 transition-all duration-300'></div>
+<script src='renderer.js'></script></body></html>

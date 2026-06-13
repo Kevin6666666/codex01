@@ -1,0 +1,12 @@
+﻿{
+  'name': 'disk-cleaner',
+  'version': '1.0.0',
+  'description': 'C盘深度扫描清理工具',
+  'main': 'src/main/index.js',
+  'scripts': {
+    'start': 'electron .'
+  },
+  'dependencies': {
+    'electron': '^33.0.0'
+  }
+}
